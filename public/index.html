@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131c">
+  <meta name="description" content="Aegis — a minimal browser-style shell.">
+  <title>Aegis</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%237c8cff' d='M20 2 36 9v10c0 10-7 16-16 19C11 35 4 29 4 19V9z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/tailwind.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/app.js" defer></script>
+</head>
+<body class="min-h-screen text-slate-100">
+  <main class="browser-window">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">A</span><span>Aegis</span></div>
+      <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    </header>
+
+    <section class="tab-row" aria-label="Browser tabs">
+      <button class="tab active" type="button"><span class="tab-favicon">A</span><span class="tab-title">New tab</span><span class="tab-close" aria-hidden="true">×</span></button>
+      <button class="new-tab" type="button" title="New tab" aria-label="New tab">+</button>
+      <button id="settings-open" class="settings-button" type="button" aria-label="Open settings" title="Settings">⚙</button>
+    </section>
+
+    <nav class="toolbar" aria-label="Browser controls">
+      <div class="nav-controls">
+        <button id="back" class="icon-button" type="button" title="Back" aria-label="Back" disabled>←</button>
+        <button id="forward" class="icon-button" type="button" title="Forward" aria-label="Forward" disabled>→</button>
+        <button id="reload" class="icon-button" type="button" title="Reload" aria-label="Reload">↻</button>
+      </div>
+      <form id="address-form" class="address-form">
+        <span class="secure-indicator" aria-hidden="true">⌕</span>
+        <input id="address" type="text" autocomplete="url" spellcheck="false" placeholder="Search or enter an address" aria-label="Search or enter an address">
+        <button class="address-action" type="submit" title="Go" aria-label="Go">↵</button>
+      </form>
+      <button id="bookmark" class="icon-button bookmark-button" type="button" title="Bookmark this page" aria-label="Bookmark this page">☆</button>
+      <button id="connection-button" class="connection-button" type="button"><span class="status-dot"></span><span id="connection-label">Connect</span></button>
+    </nav>
+
+    <section class="page" aria-label="Browser page">
+      <div class="home-content">
+        <div class="hero-mark">A</div>
+        <p class="eyebrow">A SIMPLE, PRIVATE START</p>
+        <h1>Where to next?</h1>
+        <p class="subtitle">Aegis is your lightweight browser shell.</p>
+        <form id="home-search" class="home-search">
+          <span aria-hidden="true">⌕</span>
+          <input id="home-query" type="text" placeholder="Search or enter an address" aria-label="Search or enter an address">
+          <button type="submit" aria-label="Search">→</button>
+        </form>
+        <div class="quick-links" aria-label="Quick links">
+          <button class="quick-link" type="button" data-query="https://example.com"><span class="quick-icon violet">E</span><span>Example</span></button>
+          <button class="quick-link" type="button" data-query="https://developer.mozilla.org"><span class="quick-icon orange">M</span><span>MDN</span></button>
+          <button class="quick-link" type="button" data-query="https://nodejs.org"><span class="quick-icon green">N</span><span>Node.js</span></button>
+          <button id="add-shortcut" class="quick-link" type="button"><span class="quick-icon add-icon">+</span><span>Add shortcut</span></button>
+        </div>
+        <div class="notice" role="status">
+          <span class="notice-icon">i</span>
+          <p><strong>Starter build:</strong> this is a browser-style interface, not an open web proxy. The optional WebSocket button checks whether <code>wss://anura.pro</code> accepts a connection; it does not send browsing data or relay pages.</p>
+        </div>
+      </div>
+      <footer class="page-footer"><span id="local-time"></span><span>Designed for a calmer web.</span></footer>
+    </section>
+  </main>
+
+  <dialog id="settings-dialog" class="settings-dialog">
+    <form method="dialog" class="settings-card">
+      <div class="settings-heading"><div><p class="eyebrow">PREFERENCES</p><h2>Settings</h2></div><button class="icon-button" value="cancel" aria-label="Close settings">×</button></div>
+      <label class="setting-row"><span><strong>Appearance</strong><small>Choose the browser theme</small></span><select id="theme-select"><option value="dark">Midnight</option><option value="light">Light</option></select></label>
+      <label class="setting-row"><span><strong>Open links in a new tab</strong><small>Keep your start page nearby</small></span><input id="new-tab-setting" type="checkbox" checked></label>
+      <div class="setting-row"><span><strong>WebSocket endpoint</strong><small>Used only for a connection check</small></span><code>wss://anura.pro</code></div>
+      <p class="settings-note">This starter does not proxy or fetch arbitrary websites. A compatible upstream protocol and a securely restricted server-side transport must be added before enabling page navigation.</p>
+      <button class="done-button" value="close">Done</button>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
