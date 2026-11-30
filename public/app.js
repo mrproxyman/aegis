@@ -45,6 +45,26 @@ document.querySelector('#back').addEventListener('click', () => showToast('No br
 document.querySelector('#forward').addEventListener('click', () => showToast('No forward history yet.'));
 document.querySelector('.new-tab').addEventListener('click', () => showToast('Multiple tabs are not available in this starter build.'));
 
+// A small SVG file shortcut; its native link behavior opens the source in a new tab.
+const fileShortcut = document.createElement('a');
+fileShortcut.className = 'file-shortcut';
+fileShortcut.href = 'https://github.com/mrproxyman/aegis/blob/main/public/index.html';
+fileShortcut.target = '_blank';
+fileShortcut.rel = 'noopener noreferrer';
+fileShortcut.setAttribute('aria-label', 'Open this HTML file on GitHub in a new tab');
+fileShortcut.title = 'Open this file on GitHub';
+fileShortcut.style.cssText = 'display:flex;align-items:center;gap:10px;width:max-content;margin:22px auto 0;padding:10px 14px;border:1px solid rgba(135,146,255,.35);border-radius:12px;color:inherit;text-decoration:none;background:rgba(135,146,255,.08);transition:background .2s ease,transform .2s ease';
+fileShortcut.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M8 3.75h10l7 7v17.5H8z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M18 4v7h7M12 17h9M12 21h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 24h6m0 0-2.5-2.5M27 24l-2.5 2.5" stroke="#8792ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Open this file on GitHub</span>`;
+fileShortcut.addEventListener('mouseenter', () => {
+  fileShortcut.style.background = 'rgba(135,146,255,.16)';
+  fileShortcut.style.transform = 'translateY(-1px)';
+});
+fileShortcut.addEventListener('mouseleave', () => {
+  fileShortcut.style.background = 'rgba(135,146,255,.08)';
+  fileShortcut.style.transform = 'translateY(0)';
+});
+document.querySelector('.home-content').append(fileShortcut);
+
 const settingsDialog = document.querySelector('#settings-dialog');
 document.querySelector('#settings-open').addEventListener('click', () => settingsDialog.showModal());
 document.querySelector('#theme-select').addEventListener('change', event => {
