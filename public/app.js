@@ -32,7 +32,7 @@ document.querySelector('#address-form').addEventListener('submit', event => {
   submitAddress(document.querySelector('#address').value);
 });
 document.querySelector('#home-search').addEventListener('submit', event => {
-  event.preventEvent();
+  event.preventDefault();
   submitAddress(document.querySelector('#home-query').value);
 });
 document.querySelectorAll('[data-query]').forEach(button => {
@@ -45,15 +45,17 @@ document.querySelector('#back').addEventListener('click', () => showToast('No br
 document.querySelector('#forward').addEventListener('click', () => showToast('No forward history yet.'));
 document.querySelector('.new-tab').addEventListener('click', () => showToast('Multiple tabs are not available in this starter build.'));
 
+// The anchor opens the served HTML page normally in a new tab. A separate SVG
+// cannot safely fetch and execute remote HTML inside an about:blank document.
 const fileShortcut = document.createElement('a');
 fileShortcut.className = 'file-shortcut';
-fileShortcut.href = 'https://github.com/mrproxyman/aegis/blob/main/public/index.html';
+fileShortcut.href = './index.html';
 fileShortcut.target = '_blank';
 fileShortcut.rel = 'noopener noreferrer';
-fileShortcut.setAttribute('aria-label', 'Open index.html on GitHub in a new tab');
-fileShortcut.title = 'Open index.html on GitHub';
+fileShortcut.setAttribute('aria-label', 'Open the Aegis page in a new tab');
+fileShortcut.title = 'Open the Aegis page in a new tab';
 fileShortcut.style.cssText = 'display:flex;align-items:center;gap:10px;width:max-content;margin:22px auto 0;padding:8px 14px 8px 8px;border:1px solid rgba(135,146,255,.35);border-radius:12px;color:inherit;text-decoration:none;background:rgba(135,146,255,.08);transition:background .2s ease,transform .2s ease';
-fileShortcut.innerHTML = '<img src="/file-shortcut.svg" width="32" height="32" alt=""><span>Open index.html on GitHub</span>';
+fileShortcut.innerHTML = '<img src="/file-shortcut.svg" width="32" height="32" alt=""><span>Open Aegis in a new tab</span>';
 fileShortcut.addEventListener('mouseenter', () => {
   fileShortcut.style.background = 'rgba(135,146,255,.16)';
   fileShortcut.style.transform = 'translateY(-1px)';
