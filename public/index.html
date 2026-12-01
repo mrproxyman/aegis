@@ -4,72 +4,96 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10131c">
-  <meta name="description" content="Aegis — a minimal browser-style shell.">
+  <meta name="description" content="Aegis — a minimal browser-style start page.">
   <title>Aegis</title>
-  <link rel="stylesheet" href="./tailwind.css">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="./app.js" defer></script>
+  <style>
+    :root{color-scheme:dark;--bg:#0e1119;--panel:#171b26;--panel-soft:#1d2230;--line:#292f3e;--text:#eef0f8;--muted:#8e96aa;--accent:#8792ff;--accent-strong:#6674f5;--green:#62d8a1;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-synthesis:none;text-rendering:optimizeLegibility}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#20253a 0,var(--bg) 58%);color:var(--text);display:grid;place-items:center;padding:24px}.browser-window{width:min(100%,1040px);height:min(760px,calc(100vh - 48px));min-height:560px;display:flex;flex-direction:column;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 28px 90px #0008}.topbar{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;border-bottom:1px solid var(--line);background:#141822}.brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.02em}.brand-mark,.hero-mark{display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#a4acff,#5d6bf0);font-weight:800}.brand-mark{width:24px;height:24px;border-radius:8px;font-size:14px}.window-dots{display:flex;gap:7px}.window-dots i{width:9px;height:9px;border-radius:50%;background:#43495a}.tab-row{height:44px;display:flex;align-items:end;gap:7px;padding:0 12px;background:#141822}.tab,.new-tab,.settings-button,.icon-button,.connection-button,.address-action,.home-search button,.quick-link{font:inherit;color:inherit;cursor:pointer}.tab{height:36px;width:190px;display:flex;align-items:center;gap:9px;padding:0 11px;background:var(--panel);border:1px solid var(--line);border-bottom-color:var(--panel);border-radius:9px 9px 0 0}.tab-favicon{display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#717eff;font-weight:800}.tab-title{flex:1;text-align:left;color:#cdd1df;font-size:13px}.tab-close{color:var(--muted);font-size:18px}.new-tab,.settings-button{height:32px;width:32px;border:0;background:transparent;color:var(--muted);border-radius:8px;font-size:20px}.new-tab:hover,.settings-button:hover,.icon-button:hover{background:#ffffff12;color:var(--text)}.settings-button{margin-left:auto;font-size:17px}.toolbar{height:54px;display:flex;align-items:center;gap:10px;padding:0 15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#191d28}.nav-controls{display:flex;gap:4px}.icon-button{width:34px;height:34px;border:0;border-radius:9px;background:transparent;color:#c5cada;font-size:20px}.icon-button:disabled{opacity:.35;cursor:default}.address-form{height:36px;flex:1;display:flex;align-items:center;gap:9px;padding:0 9px 0 12px;border:1px solid #343b4d;border-radius:10px;background:#10131c}.secure-indicator{color:var(--muted);font-size:18px}.address-form input,.home-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:13px}.address-form input::placeholder,.home-search input::placeholder{color:#777f92}.address-action{width:28px;height:27px;border:0;border-radius:7px;background:#282e40;color:#dfe2ff}.bookmark-button{font-size:22px}.connection-button{height:34px;display:flex;align-items:center;gap:8px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:#202534;color:#c9cede;font-size:12px}.status-dot{width:7px;height:7px;border-radius:50%;background:#7d8495}.connection-button[data-state=connecting] .status-dot{background:#ffd36b;animation:pulse 1s infinite}.connection-button[data-state=connected] .status-dot{background:var(--green)}.connection-button[data-state=error] .status-dot{background:#ff7777}.page{position:relative;flex:1;display:grid;place-items:center;overflow:auto;background:radial-gradient(ellipse at 50% 39%,#242a3e55,transparent 52%),#11151f}.home-content{width:min(100% - 36px,590px);padding:44px 0 70px;text-align:center}.hero-mark{width:64px;height:64px;margin:0 auto 25px;border-radius:20px;font-size:34px;box-shadow:0 9px 30px #6574f544}.eyebrow{margin:0 0 10px;color:#929bb6;font-size:10px;font-weight:700;letter-spacing:.17em}.home-content h1{margin:0;font-size:clamp(30px,5vw,43px);letter-spacing:-.045em}.subtitle{margin:11px 0 27px;color:var(--muted);font-size:14px}.home-search{height:50px;display:flex;align-items:center;gap:12px;padding:0 10px 0 17px;border:1px solid #343b4d;border-radius:14px;background:#191e2b;box-shadow:0 10px 35px #0002;text-align:left}.home-search>span{color:#9ba3b9;font-size:21px}.home-search input{font-size:14px}.home-search button{width:32px;height:32px;border:0;border-radius:10px;background:var(--accent-strong);color:white;font-size:19px}.quick-links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:25px 0 27px}.quick-link{min-width:91px;display:flex;flex-direction:column;align-items:center;gap:9px;padding:12px 9px;border:1px solid transparent;border-radius:12px;background:transparent;color:#bdc3d3;font-size:11px}.quick-link:hover{border-color:var(--line);background:#ffffff08}.quick-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;font-size:18px;font-weight:700}.violet{background:#423c70;color:#c6beff}.orange{background:#67452f;color:#ffd0a5}.green{background:#285443;color:#a6f1c8}.add-icon{border:1px dashed #596178;background:#202534;color:#aab1c5;font-size:23px}.notice{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid #30364a;border-radius:11px;background:#181d29;color:#929bb0;text-align:left;font-size:11px;line-height:1.55}.notice p{margin:0}.notice strong{color:#cbd0df}.notice code{color:#c4caff}.notice-icon{flex:0 0 17px;width:17px;height:17px;display:grid;place-items:center;border:1px solid #7782c7;border-radius:50%;color:#aeb6ff;font-size:11px}.page-footer{position:absolute;right:20px;bottom:15px;left:20px;display:flex;justify-content:space-between;color:#697187;font-size:10px}.settings-dialog{width:min(460px,calc(100% - 28px));padding:0;border:1px solid #363d50;border-radius:16px;background:var(--panel);color:var(--text);box-shadow:0 24px 80px #0009}.settings-dialog::backdrop{background:#060810bb;backdrop-filter:blur(4px)}.settings-card{padding:22px}.settings-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.settings-heading .eyebrow{margin-bottom:5px}.settings-heading h2{margin:0;font-size:22px}.setting-row{min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line)}.setting-row strong,.setting-row small{display:block}.setting-row strong{font-size:13px}.setting-row small{margin-top:4px;color:var(--muted);font-size:11px}.setting-row select{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#202534;color:var(--text)}.setting-row input{accent-color:var(--accent)}.settings-note{color:var(--muted);font-size:11px;line-height:1.5}.done-button{width:100%;padding:10px;border:0;border-radius:9px;background:var(--accent-strong);color:#fff;font:inherit;font-weight:600;cursor:pointer}.toast{position:fixed;left:50%;bottom:22px;z-index:3;max-width:calc(100% - 32px);padding:11px 16px;border:1px solid #414960;border-radius:10px;background:#252b3a;color:#eef0f8;font-size:12px;box-shadow:0 12px 40px #0007;opacity:0;transform:translate(-50%,10px);pointer-events:none;transition:opacity .2s,transform .2s}.toast.show{opacity:1;transform:translate(-50%,0)}body.light{color-scheme:light;--bg:#e8ebf3;--panel:#fff;--panel-soft:#f4f5f9;--line:#dce0ea;--text:#22283a;--muted:#727b91;background:radial-gradient(ellipse at 50% 0%,#fff 0,var(--bg) 65%)}body.light .browser-window{box-shadow:0 28px 90px #252c4018}body.light .topbar,body.light .tab-row,body.light .toolbar{background:#f5f6fa}body.light .page{background:radial-gradient(ellipse at 50% 39%,#dce1fa88,transparent 52%),#fafbfe}body.light .address-form,body.light .home-search,body.light .notice{background:#fff}body.light .tab-title{color:#41495c}body.light .quick-link{color:#434b5f}body.light .connection-button{background:#fff;color:#434b5f}body.light .settings-dialog{background:#fff;color:var(--text)}body.light .setting-row select{background:#fff;color:var(--text)}
+    @keyframes pulse{50%{opacity:.45}}@media(max-width:620px){body{padding:0}.browser-window{width:100%;height:100vh;height:100dvh;min-height:520px;border:0;border-radius:0}.toolbar{gap:5px;padding:0 8px}.nav-controls{gap:0}.icon-button{width:30px}.connection-button{padding:0 8px}.bookmark-button{display:none}.home-content{padding-top:25px}.quick-links{gap:2px}.quick-link{min-width:76px}.page-footer{right:12px;left:12px}}
+  </style>
 </head>
-<body class="min-h-screen text-slate-100">
+<body>
   <main class="browser-window">
-    <header class="topbar">
-      <div class="brand"><span class="brand-mark">A</span><span>Aegis</span></div>
-      <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-    </header>
-    <section class="tab-row" aria-label="Browser tabs">
-      <button class="tab active" type="button"><span class="tab-favicon">A</span><span class="tab-title">New tab</span><span class="tab-close" aria-hidden="true">×</span></button>
-      <button class="new-tab" type="button" title="New tab" aria-label="New tab">+</button>
-      <button id="settings-open" class="settings-button" type="button" aria-label="Open settings" title="Settings">⚙</button>
-    </section>
-    <nav class="toolbar" aria-label="Browser controls">
-      <div class="nav-controls">
-        <button id="back" class="icon-button" type="button" title="Back" aria-label="Back" disabled>←</button>
-        <button id="forward" class="icon-button" type="button" title="Forward" aria-label="Forward" disabled>→</button>
-        <button id="reload" class="icon-button" type="button" title="Reload" aria-label="Reload">↻</button>
-      </div>
-      <form id="address-form" class="address-form">
-        <span class="secure-indicator" aria-hidden="true">⌕</span>
-        <input id="address" type="text" autocomplete="url" spellcheck="false" placeholder="Search or enter an address" aria-label="Search or enter an address">
-        <button class="address-action" type="submit" title="Go" aria-label="Go">↵</button>
-      </form>
-      <button id="bookmark" class="icon-button bookmark-button" type="button" title="Bookmark this page" aria-label="Bookmark this page">☆</button>
-      <button id="connection-button" class="connection-button" type="button"><span class="status-dot"></span><span id="connection-label">Connect</span></button>
-    </nav>
-    <section class="page" aria-label="Browser page">
-      <div class="home-content">
-        <div class="hero-mark">A</div>
-        <p class="eyebrow">A SIMPLE, PRIVATE START</p>
-        <h1>Where to next?</h1>
-        <p class="subtitle">Aegis is your lightweight browser shell.</p>
-        <form id="home-search" class="home-search">
-          <span aria-hidden="true">⌕</span>
-          <input id="home-query" type="text" placeholder="Search or enter an address" aria-label="Search or enter an address">
-          <button type="submit" aria-label="Search">→</button>
-        </form>
-        <div class="quick-links" aria-label="Quick links">
-          <button class="quick-link" type="button" data-query="https://example.com"><span class="quick-icon violet">E</span><span>Example</span></button>
-          <button class="quick-link" type="button" data-query="https://developer.mozilla.org"><span class="quick-icon orange">M</span><span>MDN</span></button>
-          <button class="quick-link" type="button" data-query="https://nodejs.org"><span class="quick-icon green">N</span><span>Node.js</span></button>
-          <button id="add-shortcut" class="quick-link" type="button"><span class="quick-icon add-icon">+</span><span>Add shortcut</span></button>
-        </div>
-        <div class="notice" role="status">
-          <span class="notice-icon">i</span>
-          <p><strong>Starter build:</strong> this is a browser-style interface, not an open web proxy. The optional WebSocket button checks whether <code>wss://anura.pro</code> accepts a connection.</p>
-        </div>
-      </div>
-      <footer class="page-footer"><span id="local-time"></span><span>Designed for a calmer web.</span></footer>
-    </section>
+    <header class="topbar"><div class="brand"><span class="brand-mark">A</span><span>Aegis</span></div><div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div></header>
+    <section class="tab-row" aria-label="Browser tabs"><button class="tab active" type="button"><span class="tab-favicon">A</span><span class="tab-title">New tab</span><span class="tab-close" aria-hidden="true">×</span></button><button class="new-tab" type="button" title="New tab" aria-label="New tab">+</button><button id="settings-open" class="settings-button" type="button" aria-label="Open settings" title="Settings">⚙</button></section>
+    <nav class="toolbar" aria-label="Browser controls"><div class="nav-controls"><button id="back" class="icon-button" type="button" title="Back" aria-label="Back" disabled>←</button><button id="forward" class="icon-button" type="button" title="Forward" aria-label="Forward" disabled>→</button><button id="reload" class="icon-button" type="button" title="Reload" aria-label="Reload">↻</button></div><form id="address-form" class="address-form"><span class="secure-indicator" aria-hidden="true">⌕</span><input id="address" type="text" autocomplete="url" spellcheck="false" placeholder="Search or enter an address" aria-label="Search or enter an address"><button class="address-action" type="submit" title="Open" aria-label="Open">↵</button></form><button id="bookmark" class="icon-button bookmark-button" type="button" title="Bookmark this page" aria-label="Bookmark this page">☆</button><button id="connection-button" class="connection-button" type="button"><span class="status-dot"></span><span id="connection-label">Connect</span></button></nav>
+    <section class="page" aria-label="Aegis start page"><div class="home-content"><div class="hero-mark">A</div><p class="eyebrow">A SIMPLE, PRIVATE START</p><h1>Where to next?</h1><p class="subtitle">Aegis is your lightweight browser-style start page.</p><form id="home-search" class="home-search"><span aria-hidden="true">⌕</span><input id="home-query" type="text" placeholder="Search or enter an address" aria-label="Search or enter an address"><button type="submit" aria-label="Open in a new tab">→</button></form><div class="quick-links" aria-label="Quick links"><button class="quick-link" type="button" data-query="https://example.com"><span class="quick-icon violet">E</span><span>Example</span></button><button class="quick-link" type="button" data-query="https://developer.mozilla.org"><span class="quick-icon orange">M</span><span>MDN</span></button><button class="quick-link" type="button" data-query="https://nodejs.org"><span class="quick-icon green">N</span><span>Node.js</span></button><button id="add-shortcut" class="quick-link" type="button"><span class="quick-icon add-icon">+</span><span>Add shortcut</span></button></div><div class="notice" role="status"><span class="notice-icon">i</span><p><strong>Standalone start page:</strong> searches and links open in a new browser tab. This is not a web proxy and does not embed or relay other websites.</p></div></div><footer class="page-footer"><span id="local-time"></span><span>Designed for a calmer web.</span></footer></section>
   </main>
-  <dialog id="settings-dialog" class="settings-dialog">
-    <form method="dialog" class="settings-card">
-      <div class="settings-heading"><div><p class="eyebrow">PREFERENCES</p><h2>Settings</h2></div><button class="icon-button" value="cancel" aria-label="Close settings">×</button></div>
-      <label class="setting-row"><span><strong>Appearance</strong><small>Choose the browser theme</small></span><select id="theme-select"><option value="dark">Midnight</option><option value="light">Light</option></select></label>
-      <label class="setting-row"><span><strong>Open links in a new tab</strong><small>Keep your start page nearby</small></span><input id="new-tab-setting" type="checkbox" checked></label>
-      <div class="setting-row"><span><strong>WebSocket endpoint</strong><small>Used only for a connection check</small></span><code>wss://anura.pro</code></div>
-      <p class="settings-note">This starter does not proxy or fetch arbitrary websites. A compatible upstream protocol and a securely restricted server-side transport are required before enabling web browsing.</p>
-      <button class="done-button" value="close">Done</button>
-    </form>
-  </dialog>
+  <dialog id="settings-dialog" class="settings-dialog"><form method="dialog" class="settings-card"><div class="settings-heading"><div><p class="eyebrow">PREFERENCES</p><h2>Settings</h2></div><button class="icon-button" value="cancel" aria-label="Close settings">×</button></div><label class="setting-row"><span><strong>Appearance</strong><small>Choose the start page theme</small></span><select id="theme-select"><option value="dark">Midnight</option><option value="light">Daylight</option></select></label><label class="setting-row"><span><strong>Open links in a new tab</strong><small>Keep your start page nearby</small></span><input id="new-tab-setting" type="checkbox" checked></label><p class="settings-note">This standalone page opens destinations directly in your browser. It does not provide proxy functionality.</p><button class="done-button" value="close">Done</button></form></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      const $ = (selector) => document.querySelector(selector);
+      const toast = $('#toast');
+      let toastTimer;
+      let socket;
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+      }
+      function storageGet(key, fallback) {
+        try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; }
+      }
+      function storageSet(key, value) {
+        try { localStorage.setItem(key, value); } catch { /* Storage may be unavailable for local files. */ }
+      }
+      function normalizeAddress(value) {
+        const input = value.trim();
+        if (!input) return '';
+        if (/^https?:\/\//i.test(input)) return input;
+        if (/^[\w-]+(\.[\w-]+)+(:\d+)?([/?#].*)?$/i.test(input)) return `https://${input}`;
+        return `https://www.google.com/search?q=${encodeURIComponent(input)}`;
+      }
+      function openAddress(value) {
+        const url = normalizeAddress(value);
+        if (!url) return;
+        const openInNewTab = $('#new-tab-setting').checked;
+        if (openInNewTab) window.open(url, '_blank', 'noopener,noreferrer');
+        else window.location.assign(url);
+      }
+      $('#address-form').addEventListener('submit', event => { event.preventDefault(); openAddress($('#address').value); });
+      $('#home-search').addEventListener('submit', event => { event.preventDefault(); openAddress($('#home-query').value); });
+      document.querySelectorAll('[data-query]').forEach(button => button.addEventListener('click', () => openAddress(button.dataset.query)));
+      $('#add-shortcut').addEventListener('click', () => showToast('Use the address field to open a website or search.'));
+      $('#bookmark').addEventListener('click', () => showToast('Bookmarks are not available in this standalone page.'));
+      $('#reload').addEventListener('click', () => location.reload());
+      $('#back').addEventListener('click', () => history.back());
+      $('#forward').addEventListener('click', () => history.forward());
+      $('.new-tab').addEventListener('click', () => window.open(location.href, '_blank', 'noopener,noreferrer'));
+      const settingsDialog = $('#settings-dialog');
+      $('#settings-open').addEventListener('click', () => settingsDialog.showModal());
+      $('#theme-select').addEventListener('change', event => {
+        const theme = event.target.value;
+        document.body.classList.toggle('light', theme === 'light');
+        storageSet('aegis-theme', theme);
+      });
+      $('#new-tab-setting').addEventListener('change', event => storageSet('aegis-new-tab', String(event.target.checked)));
+      const savedTheme = storageGet('aegis-theme', 'dark');
+      document.body.classList.toggle('light', savedTheme === 'light');
+      $('#theme-select').value = savedTheme === 'light' ? 'light' : 'dark';
+      $('#new-tab-setting').checked = storageGet('aegis-new-tab', 'true') !== 'false';
+      const connectionButton = $('#connection-button');
+      const connectLabel = $('#connection-label');
+      connectionButton.addEventListener('click', () => {
+        if (socket && (socket.readyState === WebSocket.OPEN || socket.readyState === WebSocket.CONNECTING)) {
+          socket.close(1000, 'User disconnected');
+          return;
+        }
+        connectionButton.dataset.state = 'connecting';
+        connectLabel.textContent = 'Connecting';
+        try {
+          socket = new WebSocket('wss://anura.pro');
+          socket.addEventListener('open', () => { connectionButton.dataset.state = 'connected'; connectLabel.textContent = 'Connected'; showToast('WebSocket connection established. No browsing data was sent.'); });
+          socket.addEventListener('error', () => { connectionButton.dataset.state = 'error'; connectLabel.textContent = 'Unavailable'; showToast('Could not connect to the optional WebSocket endpoint.'); });
+          socket.addEventListener('close', () => { connectionButton.dataset.state = ''; connectLabel.textContent = 'Connect'; });
+        } catch { connectionButton.dataset.state = 'error'; connectLabel.textContent = 'Unavailable'; showToast('WebSocket is not available in this browser.'); }
+      });
+      const updateTime = () => { $('#local-time').textContent = new Intl.DateTimeFormat(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date()); };
+      updateTime();
+      setInterval(updateTime, 60000);
+    })();
+  </script>
 </body>
 </html>
