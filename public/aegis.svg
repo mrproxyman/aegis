@@ -1,14 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="height: 100%;">
-  <foreignObject x="0" y="0" width="100%" height="100%">
-    <div xmlns="http://www.w3.org/1999/xhtml" style="width: 100%; height: 100%;">
-      <button
-        onclick="const n = window.open('about:blank', '_blank'); if (n) { fetch('https://cdn.jsdelivr.net/gh/mrproxyman/aegis@main/public/index.html
-        ').then(response =&gt; response.text()).then(text =&gt; { const d = n.document; d.open(); d.write(text); d.close(); window.close(); }); }"
-        style="width: 100%; height: 100%; font-size: 16pt; font-family: 'arial', sans-serif;"
-      >click here</button>
-      <script><![CDATA[
-        document.addEventListener("DOMContentLoaded", () => document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.click());
-      ]]></script>
-    </div>
-  </foreignObject>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
+  <title id="title">Aegis</title>
+  <desc id="description">A blue shield logo with a folded letter A.</desc>
+  <defs>
+    <linearGradient id="shield" x1="92" y1="48" x2="420" y2="464" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#96A4FF"/>
+      <stop offset="0.55" stop-color="#6677F4"/>
+      <stop offset="1" stop-color="#3C4DB4"/>
+    </linearGradient>
+    <linearGradient id="a" x1="168" y1="148" x2="348" y2="364" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DCE2FF"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="#10131C"/>
+  <path d="M256 54C310 88 371 108 430 116V238C430 342 359 425 256 468C153 425 82 342 82 238V116C141 108 202 88 256 54Z" fill="url(#shield)"/>
+  <path d="M256 86C301 112 353 128 398 135V238C398 325 343 393 256 435C169 393 114 325 114 238V135C159 128 211 112 256 86Z" fill="#18203B" fill-opacity="0.42"/>
+
+  <path d="M256 156L350 360H300L281 315H231L212 360H162L256 156ZM256 240L244 270H268L256 240Z" fill="url(#a)" fill-rule="evenodd"/>
+  <circle cx="256" cy="342" r="12" fill="#96A4FF"/>
 </svg>
