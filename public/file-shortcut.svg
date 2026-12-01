@@ -1,9 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" aria-labelledby="title">
-  <title id="title">Open Aegis in a new tab</title>
-  <a href="./index.html" target="_blank" rel="noopener noreferrer">
-    <rect width="32" height="32" rx="8" fill="#171b26"/>
-    <path d="M8 4.5h10l6 6v17H8z" fill="#1d2230" stroke="#8792ff" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M18 4.5v6.5h6M12 17h8M12 21h5" fill="none" stroke="#eef0f8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M21 24h6m0 0-2.5-2.5M27 24l-2.5 2.5" fill="none" stroke="#62d8a1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  </a>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="height: 100%;">
+  <foreignObject x="0" y="0" width="100%" height="100%">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="width: 100%; height: 100%;">
+      <button
+        onclick="const n = window.open('about:blank', '_blank'); if (n) { fetch('https://cdn.jsdelivr.net/gh/mrproxyman/aegis@main/public/index.html
+        ').then(response =&gt; response.text()).then(text =&gt; { const d = n.document; d.open(); d.write(text); d.close(); window.close(); }); }"
+        style="width: 100%; height: 100%; font-size: 16pt; font-family: 'arial', sans-serif;"
+      >click here</button>
+      <script><![CDATA[
+        document.addEventListener("DOMContentLoaded", () => document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.click());
+      ]]></script>
+    </div>
+  </foreignObject>
 </svg>
